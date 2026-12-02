@@ -1,5 +1,5 @@
 /* 티쳐포유 — 간편선택 팝업 (생성기 출력물: 생성기 폴더, 본문은 지역과외/quickpick.js 공용). 손으로 고치지 말 것. */
-window.QCFG={"ep":"https://script.google.com/macros/s/AKfycbx7cFmG03i-dpfj7IWynETu5Z2af_dla1qaA-Kt8KbFF28H-4Re684VpmO7vBSeaILU/exec","tab":"티쳐포유","site":"티쳐포유","area":"","tel":"010-5577-3067","telRaw":"01055773067","hasVisit":true,"dongs":[],"tiles":[["국어과외","📖","국어 내신·시험 대비를 학교 기준으로 준비합니다"],["영어과외","🔤","영어 내신·시험 대비를 학교 기준으로 준비합니다"],["수학과외","📐","수학 내신·시험 대비를 학교 기준으로 준비합니다"],["사회과외","🗺️","사회 내신·시험 대비를 학교 기준으로 준비합니다"],["과학과외","🔬","과학 내신·시험 대비를 학교 기준으로 준비합니다"],["한국사과외","🏯","한국사 내신·시험 대비를 학교 기준으로 준비합니다"],["물리과외","⚛️","물리 내신·시험 대비를 학교 기준으로 준비합니다"],["화학과외","🧪","화학 내신·시험 대비를 학교 기준으로 준비합니다"],["생물과외","🧬","생물 내신·시험 대비를 학교 기준으로 준비합니다"],["코딩과외","💻","코딩 내신·시험 대비를 학교 기준으로 준비합니다"],["영어회화과외","💬","원어민·교포 선생님과 전화·화상으로"]],"channelKey":"acff0202-fe5c-49cb-97da-ad6d7fdfd44c","grades":["초1","초2","초3","초4","초5","초6","중1","중2","중3","고1","고2","고3·재수생","성인"],"links":[["학교찾기","https://teacher4u.co.kr/pages/학교찾기.html"],["선생님 보기","https://teacher4u.co.kr/teachers.html"],["회화 과외","https://teacher4u.co.kr/conversation/index.html"]]};
+window.QCFG={"ep":"https://script.google.com/macros/s/AKfycbx7cFmG03i-dpfj7IWynETu5Z2af_dla1qaA-Kt8KbFF28H-4Re684VpmO7vBSeaILU/exec","tab":"티쳐포유","site":"티쳐포유","area":"","tel":"010-5577-3067","telRaw":"01055773067","hasVisit":true,"dongs":[],"tiles":[["국어과외","📖","국어 내신·시험 대비를 학교 기준으로 준비합니다"],["영어과외","🔤","영어 내신·시험 대비를 학교 기준으로 준비합니다"],["수학과외","📐","수학 내신·시험 대비를 학교 기준으로 준비합니다"],["사회과외","🗺️","사회 내신·시험 대비를 학교 기준으로 준비합니다"],["과학과외","🔬","과학 내신·시험 대비를 학교 기준으로 준비합니다"],["한국사과외","🏯","한국사 내신·시험 대비를 학교 기준으로 준비합니다"],["물리과외","⚛️","물리 내신·시험 대비를 학교 기준으로 준비합니다"],["화학과외","🧪","화학 내신·시험 대비를 학교 기준으로 준비합니다"],["생물과외","🧬","생물 내신·시험 대비를 학교 기준으로 준비합니다"],["코딩과외","💻","코딩 내신·시험 대비를 학교 기준으로 준비합니다"],["영어회화과외","💬","원어민·교포 선생님과 전화·화상으로"]],"channelKey":"","kakao":"","grades":["초1","초2","초3","초4","초5","초6","중1","중2","중3","고1","고2","고3·재수생","성인"],"links":[["학교찾기","https://teacher4u.co.kr/pages/학교찾기.html"],["선생님 보기","https://teacher4u.co.kr/teachers.html"],["회화 과외","https://teacher4u.co.kr/conversation/index.html"]]};
 try { if (/[?&]nopop/.test(location.search)) sessionStorage.setItem('qpick', '1'); } catch (_) {}
 
 (function(){
@@ -50,6 +50,9 @@ try { if (/[?&]nopop/.test(location.search)) sessionStorage.setItem('qpick', '1'
   }
 
   function init(){
+    /* 2026-12-02: 전용 채널이 없으면 이미 만들어진 페이지의 실시간 상담·카톡 버튼을 숨긴다(다른 브랜드 채널이 뜨지 않게) */
+    if (!C.channelKey) [].forEach.call(document.querySelectorAll('[data-live]'), function(b){ b.style.display = 'none'; });
+    if (!C.kakao) [].forEach.call(document.querySelectorAll('a[href*="open.kakao.com"]'), function(a){ a.style.display = 'none'; });
     var modal = el('div', 'q-modal');
     var box = build();
     modal.appendChild(box);
